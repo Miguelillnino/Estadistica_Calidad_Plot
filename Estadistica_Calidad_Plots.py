@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import os
 
 # Definir el mapeo de calidad (con orden explícito)
 QUALITY_MAP = {
@@ -11,9 +12,17 @@ QUALITY_MAP = {
     422: "422"
 }
 
+# Definir la ruta donde guardar el gráfico
+output_path = r"D:\Calidades_Depositos\Videos_20_08_25\OUTPUT_VentSuc01"
+
+SPLIT_BASE_PATH = output_path.split("\\")
+PLOT_NAME = SPLIT_BASE_PATH[-1] + ".png"
+output_file = os.path.join(output_path, PLOT_NAME)
+read_csv_path = os.path.join(output_path,"image_quality_results.csv")
+
 # Cargar los datos
 try:
-    df = pd.read_csv(r"D:\Calidades_Depositos\VentSuc10\_out\image_quality_results.csv")
+    df = pd.read_csv(read_csv_path)
 except Exception as e:
     print(f"Error al leer el CSV: {e}")
     exit()
@@ -74,6 +83,15 @@ plt.grid(axis='y', linestyle='--', alpha=0.7)
 
 # Ajustar márgenes
 plt.tight_layout()
+
+# Guardar el gráfico en la ruta especificada
+try:
+    plt.savefig(output_file, dpi=300, bbox_inches='tight')
+    print(f"Gráfico guardado exitosamente en: {output_file}")
+except Exception as e:
+    print(f"Error al guardar el gráfico: {e}")
+
+# Mostrar el gráfico
 plt.show()
 
 # Mostrar tabla de datos
